@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 import '../models/media_item.dart';
 import '../providers/media_provider.dart';
 import '../services/gallery_service.dart';
-import '../utils/formatters.dart';
 import '../widgets/video_player_view.dart';
 
 /// Full-screen view of one photo or video, with save and delete actions.
@@ -74,10 +73,7 @@ class MediaViewerScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: Text(
-          formatDateTime(item.createdAt),
-          style: const TextStyle(fontSize: 16),
-        ),
+        title: Text(item.isVideo ? 'Video' : 'Foto'),
         actions: [
           IconButton(
             tooltip: item.savedToGallery ? 'Ya guardado' : 'Guardar en galería',

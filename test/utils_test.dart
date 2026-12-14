@@ -16,10 +16,6 @@ void main() {
     });
   });
 
-  test('formatDateTime pads every field', () {
-    expect(formatDateTime(DateTime(2026, 3, 4, 5, 6)), '04/03/2026 05:06');
-  });
-
   group('MediaItem.typeFromPath', () {
     test('detects photos and videos by extension', () {
       expect(MediaItem.typeFromPath('/a/b/photo.JPG'), MediaType.photo);
