@@ -38,28 +38,33 @@ class CameraControls extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SegmentedButton<CaptureMode>(
-            segments: const [
-              ButtonSegment(
-                value: CaptureMode.photo,
-                label: Text('Foto'),
-                icon: Icon(Icons.photo_camera),
+          // Hidden while recording, keeping its space so the layout does not jump.
+          Visibility(
+            visible: !isRecording,
+            maintainSize: true,
+            maintainAnimation: true,
+            maintainState: true,
+            child: SegmentedButton<CaptureMode>(
+              segments: const [
+                ButtonSegment(
+                  value: CaptureMode.photo,
+                  label: Text('Foto'),
+                  icon: Icon(Icons.photo_camera),
+                ),
+                ButtonSegment(
+                  value: CaptureMode.video,
+                  label: Text('Video'),
+                  icon: Icon(Icons.videocam),
+                ),
+              ],
+              selected: {captureMode},
+              onSelectionChanged: (selection) => onModeChanged(selection.first),
+              style: SegmentedButton.styleFrom(
+                backgroundColor: Colors.black45,
+                foregroundColor: Colors.white,
+                selectedBackgroundColor: Colors.white,
+                selectedForegroundColor: Colors.black,
               ),
-              ButtonSegment(
-                value: CaptureMode.video,
-                label: Text('Video'),
-                icon: Icon(Icons.videocam),
-              ),
-            ],
-            selected: {captureMode},
-            onSelectionChanged: isRecording
-                ? null
-                : (selection) => onModeChanged(selection.first),
-            style: SegmentedButton.styleFrom(
-              backgroundColor: Colors.black45,
-              foregroundColor: Colors.white,
-              selectedBackgroundColor: Colors.white,
-              selectedForegroundColor: Colors.black,
             ),
           ),
           const SizedBox(height: 20),
