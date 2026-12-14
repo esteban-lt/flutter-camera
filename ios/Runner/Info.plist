@@ -26,6 +26,14 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>La app usa la cámara para mostrar la vista previa y tomar fotos y videos.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>La app usa el micrófono para grabar el audio de los videos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>La app accede a tu galería para elegir fotos y videos.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>La app guarda en tu galería las fotos y videos que capturas.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

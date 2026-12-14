@@ -1,8 +1,21 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Camera access for the live preview, photos and videos (runtime permission). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Microphone access to record audio together with the video (runtime permission). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Only needed by the gal package to save media on Android 9 and older. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <!-- The app uses a camera, but it can still be installed on devices without one. -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
     <application
-        android:label="flutter_camera"
+        android:label="Flutter Camera"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:requestLegacyExternalStorage="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"
