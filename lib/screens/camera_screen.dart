@@ -57,7 +57,14 @@ class _CameraScreenState extends State<CameraScreen>
   void _showMessage(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          duration: const Duration(seconds: 2),
+          // Shown above the capture controls instead of covering them.
+          margin: const EdgeInsets.fromLTRB(16, 0, 16, 190),
+        ),
+      );
   }
 
   /// Takes a photo, or starts/stops a recording, and stores the result.
