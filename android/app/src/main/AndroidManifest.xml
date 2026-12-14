@@ -1,12 +1,15 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Camera access for the live preview, photos and videos (runtime permission). -->
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Microphone access to record audio together with the video (runtime permission). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- Only needed by the gal package to save media on Android 9 and older. -->
+    <!-- Only needed by the gal package to save media on Android 10 and older.
+         camera_android_camerax declares it up to API 28, so the value is overridden. -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="29" />
+        android:maxSdkVersion="29"
+        tools:replace="android:maxSdkVersion" />
 
     <!-- The app uses a camera, but it can still be installed on devices without one. -->
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
