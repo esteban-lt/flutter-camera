@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.estebanlt.flutter_camera"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
